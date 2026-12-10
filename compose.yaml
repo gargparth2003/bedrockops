@@ -1,0 +1,14 @@
+services:
+  bedrockops:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      BEDROCKOPS_MODE: public
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    deploy:
+      resources:
+        limits:
+          memory: 768M
