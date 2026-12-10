@@ -1,0 +1,17 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Bounded browser localStorage namespace; not a credential"
+paths = ['''^lib/scenario-store\.ts$''']
+regexTarget = "line"
+regexes = ['''storageKey\s*=\s*"bedrockops-v3-scenarios"''']
+
+[[allowlists]]
+description = "Generated and third-party artifacts are covered by the production bundle boundary scan"
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)\.next/''',
+  '''(^|/)playwright-report/''',
+  '''(^|/)test-results/'''
+]
