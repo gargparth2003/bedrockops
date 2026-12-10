@@ -14,13 +14,34 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run security:source
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm run catalog:validate
       - run: npm run build:public
-      - name: Assert public bundle boundary
-        run: '! grep -R -E "@aws-sdk|AWS_SECRET_ACCESS_KEY|bedrock-runtime\\..*amazonaws\\.com" .next/static .next/server/app'
+      - run: npm run security:bundle
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - run: docker build -t bedrockops:ci .
+      - run: docker run -d --rm --name bedrockops-ci -p 127.0.0.1:3001:3000 bedrockops:ci
+      - run: for attempt in {1..30}; do curl -fsS http://127.0.0.1:3001/ && exit 0; sleep 2; done; exit 1
+      - if: always()
+        run: docker stop bedrockops-ci || true
   terraform:
     runs-on: ubuntu-latest
     steps:

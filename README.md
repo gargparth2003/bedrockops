@@ -1,50 +1,114 @@
-# BedrockOps — AI Model Intelligence, Routing & FinOps Studio
+# BedrockOps — AI Model Intelligence & Cloud Architecture Studio
 
-**Right Model. Right Workload. Right Cost.**
+**Right Model. Right Architecture. Right Cost.**
 
-BedrockOps is a simulation-first AI infrastructure console for recommending, routing, evaluating and optimizing Amazon Bedrock foundation models against workload capabilities, latency objectives and inference budgets. It is designed and developed by Parth Garg, a Master's student specializing in Cloud Computing.
+BedrockOps is a public simulation for decomposing AI applications, filtering incompatible Amazon Bedrock model candidates, explaining multi-objective recommendations, generating workload-specific cloud topology, and inspecting cost and failure trade-offs. It is developed by Parth Garg, a Master's student specializing in Cloud Computing.
 
-**Live application:** [bedrockops-parth.vercel.app](https://bedrockops-parth.vercel.app)  
-**Source:** [github.com/gargparth2003/bedrockops](https://github.com/gargparth2003/bedrockops)
+- [Live application](https://bedrockops-parth.vercel.app)
+- [Model Intelligence Advisor](https://bedrockops-parth.vercel.app/console/advisor)
+- [Portfolio case study](https://parthgarg.vercel.app/projects/bedrockops)
 
-> The public application makes no model calls, requires no AWS credentials and incurs no inference cost. Synthetic responses, latency and quality assumptions are labeled throughout.
+> The public build has no AWS SDK invocation runtime, credentials, inference endpoint, or paid model call. Model responses and provider behavior are simulated. Verified specifications, local measurements, estimates, heuristics, simulations, and unknown values are displayed separately.
 
-![BedrockOps landing page](public/screenshots/desktop-1920.png)
+![Model Intelligence Advisor](public/screenshots/v3-advisor.png)
 
-![BedrockOps model advisor](public/screenshots/desktop-1440.png)
+The repository includes production-rendered evidence for the complete decision flow:
 
-## What works
+| Decision explanation | Comparison Lab |
+| --- | --- |
+| ![Decision explanation](public/screenshots/v3-decision-explanation.png) | ![Comparison Lab](public/screenshots/v3-comparison.png) |
 
-- Explainable model advisor with hard capability filters, weighted objectives, rejection reasons and genuine infeasible results
-- Curated, versioned model catalog linked to official AWS sources
-- Decimal-safe token pricing for records with verified model-specific rates
-- Model comparison and blinded synthetic battle workspace
-- Twenty contextual application demos with deterministic-substitution decisions
-- Request-level router, budget controls, cache policy and 25 optimization toggles
-- Event-driven architecture explorer and bounded traffic simulator
-- FinOps cost explorer, RAG and safe agent demonstrations, observability and security centers
-- 2,400-case fixed-seed benchmark generator and reproducible router benchmark
-- Public-bundle regression tests that prohibit AWS SDKs, credentials and runtime endpoints
+| FinOps Studio | E-commerce application case |
+| --- | --- |
+| ![FinOps Studio](public/screenshots/v3-finops.png) | ![E-commerce application case](public/screenshots/v3-ecommerce.png) |
 
-## Architecture
+## Engineering problem
+
+An application rarely has one undifferentiated “AI task.” Order lookup, retrieval, classification, image understanding, summarization, and open-ended reasoning have different capability, evidence, latency, and cost requirements. A single fixed model can therefore be incompatible, unnecessarily expensive, or operationally fragile.
+
+BedrockOps treats selection as a transparent systems decision:
 
 ```text
-Browser request
-  → typed workload classification
-  → deterministic/cache decision
-  → capability and evidence filters
-  → model-specific cost calculation
-  → budget reservation simulation
-  → multi-objective ranking
-  → deterministic response adapter
-  → cost reconciliation and trace events
+application requirements
+  → workload decomposition
+  → deterministic substitution
+  → hard capability constraints
+  → dimensioned cost calculation
+  → normalized objective contributions
+  → ranked and Pareto alternatives
+  → workload-specific topology
+  → typed request events
+  → cost, failure, and evidence analysis
 ```
 
-The public Next.js application is a hard simulation boundary: it does not import AWS SDK packages and exposes no mode-switching or live-inference API. The Terraform directory is an optional, unapplied production reference. Live Amazon Bedrock and Ollama adapters are intentionally not included in the public runtime.
+## Eight integrated workspaces
 
-## Local setup
+1. **Model Intelligence** — natural-language extraction, task allocation, hard filters, contribution waterfall, rejection and fallback records.
+2. **Comparison Lab** — two-to-five model comparison, workload-specific fit, cost differences, evidence limitations, and Pareto view.
+3. **Application Studio** — e-commerce, software assistant, enterprise RAG, high-throughput support, and batch processing case studies.
+4. **Architecture Studio** — workload-dependent XYFlow topology, component drawers, synchronized events, replay, step and reduced-motion controls.
+5. **Intelligent Router** — typed validation, deterministic handling, scoped caching, candidate ranking, budget reservation, and bounded fallback.
+6. **FinOps Studio** — task attribution, decimal-safe model pricing, ordered savings waterfall, budget and traffic what-if controls.
+7. **Reliability & Security** — failure injection, one-retry budget, compatible fallback, SLO assumptions, trust boundaries, and controls.
+8. **Evaluation Lab** — fixed-seed router cases, evidence classification, benchmark methodology, and decision-record export.
 
-Requirements: Node.js 22+ and npm.
+Legacy V2 console URLs remain routed into the appropriate integrated workspace.
+
+## Recommendation algorithm
+
+Known incompatibilities are removed before scoring: lifecycle, region snapshot, text output, modality, streaming, tools, structured output, context, and configured budget. Unknown required capabilities become `UNVERIFIED`; known conflicts become `INCOMPATIBLE`; priced candidates above budget become `INFEASIBLE`.
+
+For eligible candidates, configurable weights are normalized to sum to one:
+
+```text
+score = quality-fit contribution
+      + capability contribution
+      + cost contribution
+      + latency-assumption contribution
+      + inverse-risk contribution
+```
+
+Every criterion exposes raw value, normalized value, weight, contribution, and evidence label. “Quality fit” is a versioned task-specific heuristic, not measured foundation-model accuracy. Simulated provider latency is not presented as Bedrock latency.
+
+Pareto analysis uses only candidates with comparable estimated cost, heuristic task fit, and simulated performance assumptions. Missing cost is not treated as zero.
+
+## Workload and cost modeling
+
+Five flagship templates allocate monthly traffic across business functions. The e-commerce case, for example, routes exact order status to deterministic logic while retaining separate model decisions for support, product comparison, image understanding, and review classification.
+
+Token expense uses `decimal.js`:
+
+```text
+input  = input tokens  × input USD / 1,000,000
+output = output tokens × output USD / 1,000,000
+```
+
+Only exact pricing dimensions stored in the curated snapshot are calculated. Unknown embedding, modality, regional, or infrastructure prices remain unresolved. The savings waterfall applies deterministic substitution, exact cache savings, and retry overhead once in a fixed order to avoid double counting.
+
+## Architecture and reliability
+
+The browser implements a bounded simulation control plane and typed event timeline. Nodes and edges are generated from the shared scenario: batch adds a bounded queue, RAG adds retrieval, and cache configuration changes the route. Proposed model/AWS integration is visually distinct from implemented browser behavior.
+
+Failure injection supports provider unavailability, timeout, cache failure, budget denial, and queue pressure. Provider/timeout paths allow one bounded retry and a compatible fallback; budget rejection fails before inference. These demonstrations do not establish production availability.
+
+![Architecture Studio](public/screenshots/v3-architecture.png)
+
+## Catalog and evidence
+
+Catalog `2026.12.10-curated.2` is a curated official-source snapshot—not a complete Bedrock inventory and not proof of account-level access. It records exact IDs, lifecycle, known modalities/features, curated region/profile assumptions, verification date, source links, and nullable price/limit fields.
+
+- [Amazon Bedrock models at a glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html)
+- [Model lifecycle](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html)
+- [API compatibility](https://docs.aws.amazon.com/bedrock/latest/userguide/apis.html)
+- [Prompt caching](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html)
+- [Pricing](https://aws.amazon.com/bedrock/pricing/)
+- [Generative AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/)
+
+Run `npm run catalog:validate` after catalog edits. Reverify account/region availability and exact price dimensions before any private integration.
+
+## Reproducible local setup
+
+Requires Node.js 22+ and npm.
 
 ```bash
 npm ci
@@ -53,12 +117,18 @@ npm run dev
 
 Open `http://localhost:3000`. No environment file or credentials are required.
 
-Useful checks:
+Release checks:
 
 ```bash
 npm run verify
+npm run test:e2e
 npm run benchmark
-npm run seed
+npm audit --omit=dev
+```
+
+Docker:
+
+```bash
 docker compose up --build
 ```
 
@@ -70,38 +140,24 @@ terraform -chdir=infra init -backend=false
 terraform -chdir=infra validate
 ```
 
-## Recommendation method
+The Terraform reference defaults to creating zero resources. KMS, DynamoDB PITR, IAM, and future AWS integration require an explicit billable-resource opt-in and operator review.
 
-Hard constraints run before ranking: lifecycle, region, modality, streaming, tool use, context evidence, verified pricing and budget. Unknown pricing is excluded from strict-budget decisions. Eligible models are ranked by configurable quality, capability, cost and latency weights. Quality and latency values in public mode are synthetic decision assumptions—not published benchmark claims. Pareto analysis operates across cost, quality assumption and latency assumption.
+## Documentation
 
-Text cost is calculated as:
-
-```text
-(input tokens × input USD / 1M + output tokens × output USD / 1M) × requests
-```
-
-`decimal.js` avoids binary floating-point drift. Non-token modalities require their own verified units and remain unknown until represented explicitly.
-
-## Catalog and evidence
-
-Catalog `2026.12.10-curated.1` is a curated snapshot, not a claim of complete Bedrock coverage. AWS now directs model discovery to its model cards, `ListFoundationModels`, and `ListInferenceProfiles`. Model access and inference-profile availability remain account- and region-specific.
-
-- [Amazon Bedrock model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html)
-- [Amazon Bedrock model discovery](https://docs.aws.amazon.com/bedrock/latest/userguide/models-get-info.html)
-- [Amazon Bedrock pricing](https://aws.amazon.com/bedrock/pricing/)
-
-## Security
-
-See [SECURITY.md](SECURITY.md). The release pipeline checks strict typing, recommendation behavior, public/private separation, catalog integrity, the production build and Terraform formatting/validation. The container runs as a non-root user with dropped capabilities and no Docker socket.
+- [Algorithms](docs/ALGORITHMS.md)
+- [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md)
+- [Benchmark methodology and results](docs/BENCHMARKS.md)
+- [Security policy](SECURITY.md)
+- [Interview guide](docs/INTERVIEW_GUIDE.md)
 
 ## Known limitations
 
-- Public responses and provider latency are deterministic simulations.
-- The curated catalog does not cover every model and leaves unverified fields `null`.
-- This project does not measure or claim actual foundation-model accuracy.
-- The public cost explorer is an estimate, not an AWS invoice.
-- No AWS infrastructure has been deployed by this repository.
-- Browser-local controls are demonstrations; production enforcement requires an authenticated server and atomic durable budget state.
+- Actual Bedrock model quality and provider latency have not been measured.
+- Task-fit and provider-latency values are transparent simulation assumptions.
+- The curated catalog is intentionally incomplete and includes unresolved fields.
+- Browser-local budgets, queues, caches, and circuit breakers are not distributed production controls.
+- Infrastructure estimates omit unresolved pricing dimensions instead of assuming zero.
+- The Terraform configuration is an unapplied reference, not deployed infrastructure.
 
 ## Author
 

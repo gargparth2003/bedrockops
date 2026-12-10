@@ -1,8 +1,8 @@
 {
   "name": "bedrockops",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "AI model intelligence, routing and FinOps studio for Amazon Bedrock workloads",
+  "description": "Explainable AI model intelligence and cloud architecture studio for Amazon Bedrock workloads",
   "author": "Parth Garg",
   "license": "MIT",
   "engines": { "node": ">=22" },
@@ -18,11 +18,13 @@
     "test:integration": "vitest run tests/integration",
     "test:security": "vitest run tests/security",
     "test:e2e": "playwright test",
+    "security:source": "node scripts/security-source.mjs",
+    "security:bundle": "node scripts/security-bundle.mjs",
     "benchmark": "node --import tsx scripts/benchmark.ts",
     "seed": "node --import tsx scripts/generate-dataset.ts",
     "catalog:validate": "node --import tsx scripts/validate-catalog.ts",
     "catalog:refresh": "node --import tsx scripts/validate-catalog.ts --refresh-guidance",
-    "verify": "npm run lint && npm run typecheck && npm test && npm run catalog:validate && npm run build:public"
+    "verify": "npm run lint && npm run typecheck && npm test && npm run catalog:validate && npm run security:source && npm run build:public && npm run security:bundle"
   },
   "dependencies": {
     "@xyflow/react": "12.9.2",
