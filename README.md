@@ -4,6 +4,9 @@
 
 BedrockOps is a simulation-first AI infrastructure console for recommending, routing, evaluating and optimizing Amazon Bedrock foundation models against workload capabilities, latency objectives and inference budgets. It is designed and developed by Parth Garg, a Master's student specializing in Cloud Computing.
 
+**Live application:** [bedrockops-parth.vercel.app](https://bedrockops-parth.vercel.app)  
+**Source:** [github.com/gargparth2003/bedrockops](https://github.com/gargparth2003/bedrockops)
+
 > The public application makes no model calls, requires no AWS credentials and incurs no inference cost. Synthetic responses, latency and quality assumptions are labeled throughout.
 
 ![BedrockOps landing page](public/screenshots/desktop-1920.png)

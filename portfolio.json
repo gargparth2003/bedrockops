@@ -4,7 +4,10 @@
   "title": "BedrockOps — AI Model Intelligence, Routing & FinOps Studio",
   "category": "AI Infrastructure & FinOps",
   "summary": "Simulation-first platform for explainable Amazon Bedrock model recommendations, adaptive routing, inference cost optimization, observability and security controls.",
-  "screenshots": [],
-  "liveDemo": "",
+  "screenshots": [
+    "https://raw.githubusercontent.com/gargparth2003/bedrockops/main/public/screenshots/desktop-1920.png",
+    "https://raw.githubusercontent.com/gargparth2003/bedrockops/main/public/screenshots/desktop-1440.png"
+  ],
+  "liveDemo": "https://bedrockops-parth.vercel.app",
   "displayOrder": 10
 }
