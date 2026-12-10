@@ -18,8 +18,4 @@ The public browser contains only scenario state, deterministic engines, syntheti
 
 Threats considered include prompt injection, sensitive-data disclosure, XSS, SSRF, broken access control, path traversal, cache poisoning, cross-session leakage, denial of wallet, resource exhaustion, dependency compromise, credential exposure, and unsafe tool execution. Controls are defense-in-depth: schema and range validation, no arbitrary server fetch or shell, no generated-code execution, safe React rendering, CSP/HSTS/framing/MIME policies, bounded browser storage, scoped cache design, and fail-closed recommendation rules.
 
-## Remaining risks
 
-This portfolio project has not received an independent penetration test. Client-side limits are not a substitute for a server-side gateway or atomic durable budget in production. Simulated injection detection and failure paths cannot establish actual security or availability. Catalog data can become stale and must be reverified before live operation. Browser-local data remains accessible to scripts executing in the same origin. The CSP retains inline-script/style allowances required by the current Next.js output and should move to nonce-based enforcement if a server-rendered private deployment is introduced.
-
-Report vulnerabilities privately through GitHub Security Advisories after the repository is published. Do not include credentials or personal data in reports.
